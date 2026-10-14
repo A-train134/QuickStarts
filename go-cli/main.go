@@ -94,6 +94,8 @@ func handlers() {
 
 }
 
+var clients = 0
+
 // folder -> index.html, static -> index.js, index.css
 func main() {
 	log.Println("Hello")
