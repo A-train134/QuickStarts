@@ -1,5 +1,7 @@
 package gameState
+import "core:time"
 import rl "vendor:raylib"
+GAME_SHOULD_END :: false
 
 Bouncer :: struct {
 	pos:    rl.Vector2,
@@ -42,7 +44,17 @@ initGameState :: proc(g: ^GameState, posX, posY: i32) {
 	}
 }
 
-updateGameState :: proc(g: ^GameState) {
+updateGameState :: proc(
+	g: ^GameState,
+	window_size, virtual_size: rl.Vector2,
+	dt: time.Duration,
+) -> (
+	running: bool,
+	ended: bool,
+	score: i32,
+) {
+	if GAME_SHOULD_END {return false, true, 0}
+	//
 	if g.thing.pos.x + g.thing.radius >= f32(g.wall.right) {
 		g.thing.delta.x *= -1
 	}
@@ -51,10 +63,11 @@ updateGameState :: proc(g: ^GameState) {
 	}
 	g.thing.pos.x += g.thing.delta.x * g.thing.speed
 	g.thing.pos.y += g.thing.delta.y * g.thing.speed
-
+	//
+	return true, false, 0
 }
 
-renderGameState :: proc(g: ^GameState) {
+renderGameState :: proc(g: GameState) {
 	rl.DrawCircle(i32(g.camera2D.target.x), i32(g.camera2D.target.y), 2, rl.BLACK)
 	rl.DrawCircle(i32(g.thing.pos.x), i32(g.thing.pos.y), g.thing.radius, g.thing.color)
 }
