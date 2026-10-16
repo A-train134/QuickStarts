@@ -10,25 +10,25 @@ import wn "window"
 VIRTUAL_WIDTH :: 640
 VIRTUAL_HEIGHT :: 480
 Program :: struct {
-	window:                    wn.Window,
-	render_texture: rl.RenderTexture,
-	accumulator:    ac.Accumulator,
-	target_fps:                i32,
+	window:                wn.Window,
+	render_texture:        rl.RenderTexture,
+	accumulator:           ac.Accumulator,
+	target_fps:            i32,
 	screen_render_texture: rl.RenderTexture,
 	// game_state:     gs.GameState,
-	game_running:   bool,
-	game_ended:     bool,
-	game_score:     i32,
+	game_running:          bool,
+	game_ended:            bool,
+	game_score:            i32,
 }
 initProgram :: proc(p: ^Program, wWidth, wHeight, target_fps: i32, title: cstring) {
 	p.target_fps = target_fps
 	//
 	wn.init(&p.window, wWidth, wHeight, "HELP", {.WINDOW_RESIZABLE})
-	rl.SetTargetFPS(p.fps)
+	// rl.SetTargetFPS(p.target_fps)
 	p.screen_render_texture = rl.LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT)
 	// gs.init(&p.game_state, p.window.width, p.window.height)
 }
-updateProgram :: proc(p: ^Program) {
+updateProgram :: proc(p: ^Program, dt: time.Duration) {
 	wn.updateWindow(&p.window)
 	// gs.update(&p.game_state)
 }
@@ -67,7 +67,6 @@ main :: proc() {
 	for !rl.WindowShouldClose() {
 		ac.outerUpdate(&program.accumulator)
 		for program.accumulator.time_accumulator >= program.accumulator.fixed_delta_time {
-			// updateProgram(&program, time.Duration(program.accumulator.fixed_delta_time))
 			updateProgram(&program, program.accumulator.delta_time)
 			program.accumulator.time_accumulator -= program.accumulator.fixed_delta_time
 		}

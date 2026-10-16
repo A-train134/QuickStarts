@@ -18,8 +18,8 @@ initWindow :: proc(w: ^Window, width: i32, height: i32, title: cstring, flags: r
 	w.height = height
 	w.flags = flags
 	w.title = title
-	w.screen_width = rl.GetScreenWidth()
-	w.screen_height = rl.GetScreenHeight()
+	w.screen_width = width
+	w.screen_height = height
 	//
 	rl.SetConfigFlags(w.flags)
 	rl.InitWindow(w.width, w.height, w.title)
