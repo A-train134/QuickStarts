@@ -7,15 +7,15 @@ import gs "gameState"
 import rl "vendor:raylib"
 import wn "window"
 
-
-VIRTUAL_WIDTH :: 640 //1920
-VIRTUAL_HEIGHT :: 480 //1080
+VIRTUAL_WIDTH :: 640
+VIRTUAL_HEIGHT :: 480
 Program :: struct {
-	window:         wn.Window,
+	window:                    wn.Window,
 	render_texture: rl.RenderTexture,
 	accumulator:    ac.Accumulator,
-	target_fps:     i32,
-	game_state:     gs.GameState,
+	target_fps:                i32,
+	screen_render_texture: rl.RenderTexture,
+	// game_state:     gs.GameState,
 	game_running:   bool,
 	game_ended:     bool,
 	game_score:     i32,
@@ -24,81 +24,35 @@ initProgram :: proc(p: ^Program, wWidth, wHeight, target_fps: i32, title: cstrin
 	p.target_fps = target_fps
 	//
 	wn.init(&p.window, wWidth, wHeight, "HELP", {.WINDOW_RESIZABLE})
-	// rl.SetTargetFPS(p.target_fps)
+	rl.SetTargetFPS(p.fps)
+	p.screen_render_texture = rl.LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT)
 	// gs.init(&p.game_state, p.window.width, p.window.height)
-	gs.init(&p.game_state, VIRTUAL_WIDTH, VIRTUAL_HEIGHT)
-	p.game_running = false
-	p.game_ended = false
-	p.render_texture = rl.LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT)
 }
-updateProgram :: proc(p: ^Program, dt: time.Duration) {
-	if rl.IsWindowResized() {
-		p.window.width = rl.GetScreenWidth()
-		p.window.height = rl.GetScreenHeight()
-
-	}
-	if p.game_running {
-		p.game_running, p.game_ended, p.game_score = gs.update(
-			&p.game_state,
-			{f32(p.window.width), f32(p.window.height)},
-			{VIRTUAL_WIDTH, VIRTUAL_HEIGHT},
-			dt,
-		)
-	} else if p.game_ended {
-
-	} else {
-		if rl.IsKeyPressed(.ENTER) {
-			p.game_running = true
-		}
-
-	}
+updateProgram :: proc(p: ^Program) {
+	wn.updateWindow(&p.window)
+	// gs.update(&p.game_state)
 }
 renderProgram :: proc(p: ^Program) {
-	rl.BeginTextureMode(p.render_texture)
-	rl.BeginMode2D(p.game_state.camera2D)
+	rl.BeginTextureMode(p.screen_render_texture)
 	{
 		rl.ClearBackground(rl.SKYBLUE)
-		if p.game_running {
-			gs.render(p.game_state)
-
-		} else if p.game_ended {
-			rl.DrawText(
-				rl.TextFormat("GAME ENDED\nScore: %d", p.game_score),
-				p.window.width / 2,
-				p.window.height / 2,
-				20,
-				rl.BLACK,
-			)
-		} else {
-			rl.DrawText(
-				rl.TextFormat("Press ENTER to Start"),
-				(p.window.width / 2),
-				(p.window.height / 2),
-				20,
-				rl.BLACK,
-			)
-
-		}
-		//
 		rl.DrawFPS(10, 10)
-		rl.DrawText(rl.TextFormat("%d", rl.GetFPS()), 100, 10, 20, rl.BLACK)
-		rl.EndMode2D()
 	}
-
 	rl.EndTextureMode()
-	//
 	rl.BeginDrawing()
+	// rl.DrawTexture(p.screen_render_texture.texture, VIRTUAL_WIDTH, -VIRTUAL_HEIGHT, rl.WHITE)
 	rl.ClearBackground(rl.BLACK)
 	rl.DrawTexturePro(
-		p.render_texture.texture,
+		p.screen_render_texture.texture,
 		{0, 0, VIRTUAL_WIDTH, -VIRTUAL_HEIGHT},
-		{0, 0, f32(p.window.width), f32(-p.window.height)},
+		{0, 0, f32(p.window.screen_width), f32(p.window.screen_height)},
 		{0, 0},
 		0,
 		rl.WHITE,
 	)
-	//
+	// gs.render(&p.game_state)
 	rl.EndDrawing()
+
 
 }
 main :: proc() {
