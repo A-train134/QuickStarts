@@ -1,0 +1,15 @@
+views:
+  - type: table
+    name: "Session Timeline"
+    filters:
+      and:
+        - 'file.hasTag("type/session")'
+    order:
+      - file.name
+      - note.date
+      - note.agent
+      - note.work_type
+      - note.status
+    sort:
+      - property: note.date
+        direction: DESC

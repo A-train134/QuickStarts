@@ -1,0 +1,243 @@
+{
+  "main": {
+    "id": "ebd0a927c39e36f4",
+    "type": "split",
+    "children": [
+      {
+        "id": "765d9481600e3a2f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6e2451c0d980938d",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          },
+          {
+            "id": "cdcdef7234c14af7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00-HOME.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "00-HOME"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "debbb4a4e5d92bbb",
+    "type": "split",
+    "children": [
+      {
+        "id": "c63530bbb5e7bb70",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "76d6b3fb914ae504",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "57d4c8244c9eac6c",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e05cf667a7a395c4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "9b98ac27789d997f",
+    "type": "split",
+    "children": [
+      {
+        "id": "8392423cd53fcead",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9aa5e3f0d4435fe2",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "00-HOME.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "21b233fe57995b33",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "00-HOME.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "e2dc5b8dc080c0ad",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "38861f5574fbf578",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "5c1366c5a55507c0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "00-HOME.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "workspaces:Manage workspace layouts": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "cdcdef7234c14af7",
+  "lastOpenFiles": [
+    "91-CANVAS/Architecture Map.canvas",
+    "00-HOME.md",
+    "91-CANVAS/Project Map.canvas",
+    "20-CURRENT-STATE.md",
+    "98-ATTACHMENTS",
+    "99-TEMPLATES/verification.md",
+    "99-TEMPLATES/architecture.md",
+    "99-TEMPLATES/decision.md",
+    "99-TEMPLATES/task.md",
+    "99-TEMPLATES/plan.md",
+    "99-TEMPLATES/goal.md",
+    "99-TEMPLATES/session.md",
+    "99-TEMPLATES",
+    "97-BASES/Open Tasks.base",
+    "97-BASES/Verification Checks.base",
+    "97-BASES/Decision Log.base",
+    "91-CANVAS",
+    "97-BASES/Session Timeline.base",
+    "60-SESSIONS/2026-11-29.md",
+    "97-BASES/Active Goals.base",
+    "97-BASES",
+    "60-SESSIONS",
+    "70-TASKS/T-002-scaffold-app-code.md",
+    "70-TASKS/T-003-verify-obsidian-reload.md",
+    "40-PLANS/P-002-gltf-viewer-scaffold.md",
+    "50-DECISIONS/D-002-obsidian-as-source-of-truth.md",
+    "80-ARCHITECTURE/A-001-system-map.md",
+    "50-DECISIONS/D-001-code-outside-vault.md",
+    "40-PLANS/P-001-living-vault.md",
+    "70-TASKS/T-001-install-community-plugins.md",
+    "30-GOALS/G-002-gltf-viewer-scaffold.md",
+    "10-MOCs/Tasks MOC.md",
+    "10-MOCs/Plans MOC.md",
+    "10-MOCs/Decisions MOC.md",
+    "10-MOCs/Sessions MOC.md",
+    "30-GOALS/G-001-living-vault.md",
+    "10-MOCs/Verification MOC.md"
+  ]
+}

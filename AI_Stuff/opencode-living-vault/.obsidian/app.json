@@ -1,0 +1,10 @@
+{
+  "attachmentFolderPath": "98-ATTACHMENTS",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "60-SESSIONS",
+  "showUnsupportedFiles": false,
+  "promptDelete": false
+}

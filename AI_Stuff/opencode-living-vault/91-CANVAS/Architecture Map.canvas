@@ -1,0 +1,21 @@
+{
+	"nodes":[
+		{"id":"workspace","type":"file","file":"80-ARCHITECTURE/A-001-system-map.md","x":0,"y":0,"width":380,"height":200},
+		{"id":"bootstrap","type":"text","text":"# Workspace bootstrap\n\n`AGENTS.md`","x":-460,"y":300,"width":340,"height":160},
+		{"id":"config","type":"text","text":"# OpenCode context\n\n`opencode.jsonc`","x":0,"y":300,"width":340,"height":160},
+		{"id":"manual","type":"file","file":"AGENTS.md","x":460,"y":300,"width":340,"height":160},
+		{"id":"dashboard","type":"file","file":"00-HOME.md","x":920,"y":300,"width":340,"height":160},
+		{"id":"bases","type":"text","text":"# Property-driven views\n\n`97-BASES/*.base`","x":0,"y":560,"width":340,"height":160},
+		{"id":"plugins","type":"text","text":"# Obsidian plugins\n\n`.obsidian/`","x":460,"y":560,"width":340,"height":160},
+		{"id":"verification","type":"file","file":"90-VERIFICATION.md","x":920,"y":560,"width":340,"height":160}
+	],
+	"edges":[
+		{"id":"workspace-bootstrap","fromNode":"workspace","toNode":"bootstrap","label":"entry","fromSide":"bottom","toSide":"top"},
+		{"id":"workspace-config","fromNode":"workspace","toNode":"config","label":"loads","fromSide":"bottom","toSide":"top"},
+		{"id":"workspace-manual","fromNode":"workspace","toNode":"manual","label":"canonical","fromSide":"bottom","toSide":"top"},
+		{"id":"workspace-dashboard","fromNode":"workspace","toNode":"dashboard","label":"navigates","fromSide":"right","toSide":"left"},
+		{"id":"workspace-bases","fromNode":"workspace","toNode":"bases","label":"derives","fromSide":"bottom","toSide":"top"},
+		{"id":"workspace-plugins","fromNode":"workspace","toNode":"plugins","label":"configured by","fromSide":"bottom","toSide":"top"},
+		{"id":"workspace-verification","fromNode":"workspace","toNode":"verification","label":"checked by","fromSide":"bottom","toSide":"top"}
+	]
+}

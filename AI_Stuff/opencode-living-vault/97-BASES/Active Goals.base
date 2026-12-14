@@ -1,0 +1,23 @@
+views:
+  - type: table
+    name: "Active Goals"
+    filters:
+      and:
+        - 'file.hasTag("type/goal")'
+        - 'note.status != "done"'
+        - 'note.status != "archived"'
+    order:
+      - file.name
+      - note.goal_id
+      - note.status
+      - note.priority
+      - note.updated
+      - note.next_action
+    sort:
+      - property: note.priority
+        direction: ASC
+      - property: note.updated
+        direction: DESC
+    groupBy:
+      property: note.status
+      direction: ASC

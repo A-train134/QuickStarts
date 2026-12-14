@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"home","type":"file","file":"00-HOME.md","x":0,"y":0,"width":360,"height":180},
+		{"id":"state","type":"file","file":"20-CURRENT-STATE.md","x":460,"y":0,"width":360,"height":180},
+		{"id":"goals","type":"file","file":"10-MOCs/Goals MOC.md","x":0,"y":260,"width":360,"height":160},
+		{"id":"plans","type":"file","file":"10-MOCs/Plans MOC.md","x":460,"y":260,"width":360,"height":160},
+		{"id":"decisions","type":"file","file":"10-MOCs/Decisions MOC.md","x":920,"y":260,"width":360,"height":160},
+		{"id":"tasks","type":"file","file":"10-MOCs/Tasks MOC.md","x":0,"y":500,"width":360,"height":160},
+		{"id":"sessions","type":"file","file":"10-MOCs/Sessions MOC.md","x":460,"y":500,"width":360,"height":160},
+		{"id":"architecture","type":"file","file":"10-MOCs/Architecture MOC.md","x":920,"y":500,"width":360,"height":160},
+		{"id":"verification","type":"file","file":"10-MOCs/Verification MOC.md","x":1380,"y":500,"width":360,"height":160}
+	],
+	"edges":[
+		{"id":"home-state","fromNode":"home","toNode":"state","label":"snapshots","fromSide":"right","toSide":"left"},
+		{"id":"home-goals","fromNode":"home","toNode":"goals","label":"navigates","fromSide":"bottom","toSide":"top"},
+		{"id":"goals-plans","fromNode":"goals","toNode":"plans","label":"implemented by","fromSide":"right","toSide":"left"},
+		{"id":"plans-decisions","fromNode":"plans","toNode":"decisions","label":"constrained by","fromSide":"right","toSide":"left"},
+		{"id":"goals-tasks","fromNode":"goals","toNode":"tasks","label":"decomposed into","fromSide":"bottom","toSide":"top"},
+		{"id":"tasks-sessions","fromNode":"tasks","toNode":"sessions","label":"worked in","fromSide":"right","toSide":"left"},
+		{"id":"plans-architecture","fromNode":"plans","toNode":"architecture","label":"shapes","fromSide":"bottom","toSide":"top"},
+		{"id":"architecture-verification","fromNode":"architecture","toNode":"verification","label":"checked by","fromSide":"right","toSide":"left"}
+	]
+}

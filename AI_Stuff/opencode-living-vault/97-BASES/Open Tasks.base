@@ -1,0 +1,21 @@
+views:
+  - type: kanban
+    name: "Open Tasks"
+    filters:
+      and:
+        - 'file.hasTag("type/task")'
+        - 'note.completed == false'
+    order:
+      - file.name
+      - note.task_id
+      - note.priority
+      - note.goal
+      - note.due
+    sort:
+      - property: note.priority
+        direction: ASC
+      - property: note.due
+        direction: ASC
+    groupBy:
+      property: note.status
+      direction: ASC

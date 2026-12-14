@@ -1,0 +1,15 @@
+views:
+  - type: table
+    name: "Decision Log"
+    filters:
+      and:
+        - 'file.hasTag("type/decision")'
+    order:
+      - file.name
+      - note.decision_id
+      - note.status
+      - note.date
+      - note.superseded_by
+    sort:
+      - property: note.date
+        direction: DESC

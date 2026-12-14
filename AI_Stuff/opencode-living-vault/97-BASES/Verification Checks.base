@@ -1,0 +1,18 @@
+views:
+  - type: cards
+    name: "Verification Checks"
+    filters:
+      and:
+        - 'file.hasTag("type/verification")'
+    order:
+      - file.name
+      - note.check
+      - note.status
+      - note.result
+      - note.last_run
+    sort:
+      - property: note.last_run
+        direction: DESC
+    groupBy:
+      property: note.area
+      direction: ASC

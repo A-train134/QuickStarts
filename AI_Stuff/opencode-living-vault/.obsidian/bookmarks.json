@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "type": "file", "ctime": 1795910400000, "path": "00-HOME.md" },
+    { "type": "file", "ctime": 1795910400001, "path": "20-CURRENT-STATE.md" },
+    { "type": "file", "ctime": 1795910400002, "path": "97-BASES/Active Goals.base" },
+    { "type": "file", "ctime": 1795910400003, "path": "97-BASES/Open Tasks.base" },
+    { "type": "file", "ctime": 1795910400004, "path": "97-BASES/Decision Log.base" },
+    { "type": "file", "ctime": 1795910400005, "path": "90-VERIFICATION.md" },
+    { "type": "file", "ctime": 1795910400006, "path": "91-CANVAS/Project Map.canvas" }
+  ]
+}
