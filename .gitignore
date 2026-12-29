@@ -4,3 +4,6 @@
 /website/ssl/
 /website/data/
 /website/.env
+.out/
+/go-cli/.out
+/go-cli/server
